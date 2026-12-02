@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse | Online Campus Club &amp; Activity Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="burgundy">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top-Center Morphing Dynamic Island -->
+  <div id="dynamicIsland" class="dynamic-island" role="status" aria-live="polite">
+    <span class="island-dot"></span>
+    <span id="islandMsg">CampusPulse Ready</span>
+  </div>
+
+  <!-- Ambient Liquid Glass Wallpaper Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+  </div>
+
+  <!-- Main App Shell (Scales back smoothly for iOS Sheet Depth when modals open) -->
+  <div id="appShell" class="app-shell">
+
+    <!-- Floating iOS 26 Liquid Glass Navbar -->
+    <div class="nav-wrapper sticky-top pt-3 px-3">
+      <nav id="mainNav" class="navbar navbar-expand-lg liquid-nav container rounded-pill px-3 px-lg-4 py-2">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 brand-link" href="#">
+          <span class="brand-badge">
+            <i class="bi bi-sparkles"></i>
+          </span>
+          <span>CampusPulse</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4 nav-toggler-icon-custom"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link px-3" href="#clubs">Clubs</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#events">Events</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#sdg">SDG 9.5</a></li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+            <!-- 3-Option Animated Theme Pill Switcher: Burgundy | Obsidian | Pearl -->
+            <div class="theme-pill-switcher" id="themeSwitcher" role="tablist" aria-label="Theme Mode">
+              <div class="theme-pill-thumb" id="themeThumb" aria-hidden="true"></div>
+              <button type="button" class="theme-opt active" data-theme-target="burgundy">
+                <span class="swatch-dot swatch-burgundy"></span> Burgundy
+              </button>
+              <button type="button" class="theme-opt" data-theme-target="obsidian">
+                <span class="swatch-dot swatch-obsidian"></span> Obsidian
+              </button>
+              <button type="button" class="theme-opt" data-theme-target="pearl">
+                <span class="swatch-dot swatch-pearl"></span> Pearl
+              </button>
+            </div>
+
+            <button class="btn btn-liquid-primary btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 magnetic"
+                    data-bs-toggle="offcanvas" data-bs-target="#myActivityDrawer" type="button">
+              <i class="bi bi-person-circle"></i>
+              <span>My Activity</span>
+              <span id="activityBadge" class="count-pill">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section py-5">
+      <div class="container py-3 py-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="liquid-badge d-inline-flex align-items-center gap-2 mb-3 reveal-z">
+              <span class="live-dot"></span>
+              <span>SRM TRP Engineering College &bull; Crafted by <strong>Shahin Shifa</strong></span>
+            </div>
+
+            <h1 class="display-4 fw-bold hero-title mb-3">
+              <span class="split-line"><span>Online Campus Club &amp;</span></span>
+              <span class="split-line"><span class="hero-accent">Activity Portal.</span></span>
+            </h1>
+
+            <p class="lead text-muted-glass mb-4 pe-lg-4 reveal-z">
+              Discover student clubs, propose new R&amp;D initiatives, and reserve seats for workshops &amp; hackathons aligned with UN SDG Target 9.5—wrapped in rich iOS 26 Liquid Glass.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 reveal-z">
+              <a href="#clubs" class="btn btn-liquid-primary btn-lg rounded-pill px-4 magnetic ripple-btn">
+                Explore Clubs <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <button class="btn btn-liquid-clear btn-lg rounded-pill px-4 magnetic ripple-btn"
+                      data-bs-toggle="modal" data-bs-target="#proposeModal" type="button">
+                <i class="bi bi-plus-circle me-1"></i> Propose a Club
+              </button>
+            </div>
+          </div>
+
+          <!-- iOS 26 Control Center Bento Stats -->
+          <div class="col-lg-5 reveal-z">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-burgundy mx-auto mb-3">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                  </div>
+                  <h2 id="statClubs" class="fw-bold mb-1" data-count="6">0</h2>
+                  <small class="text-muted-glass">Active Clubs</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-rose mx-auto mb-3">
+                    <i class="bi bi-people-fill"></i>
+                  </div>
+                  <h2 id="statMembers" class="fw-bold mb-1" data-count="420">0</h2>
+                  <small class="text-muted-glass">Student Members</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-emerald mx-auto mb-3">
+                    <i class="bi bi-calendar2-week-fill"></i>
+                  </div>
+                  <h2 id="statEvents" class="fw-bold mb-1" data-count="4">0</h2>
+                  <small class="text-muted-glass">Upcoming Events</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-champagne mx-auto mb-3">
+                    <i class="bi bi-cpu-fill"></i>
+                  </div>
+                  <h2 class="fw-bold mb-1">9.5</h2>
+                  <small class="text-muted-glass">SDG Innovation</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Clubs Directory Section -->
+    <section id="clubs" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal-z">
+          <div>
+            <span class="eyebrow-tag">DIRECTORY</span>
+            <h2 class="fw-bold section-title mb-1">Campus Clubs</h2>
+            <p class="text-muted-glass mb-0">Inspect club details, filter by category, or join in one tap.</p>
+          </div>
+          <div class="liquid-search-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="clubSearch" class="liquid-search-input" placeholder="Search clubs, AI, cloud, design..." autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Elastic Sliding Category Segmented Control -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 reveal-z">
+          <div class="liquid-segmented" id="categoryFilters" role="tablist">
+            <div class="segment-thumb" id="segmentThumb" aria-hidden="true"></div>
+            <button class="segment-btn active" data-category="All" type="button">All</button>
+            <button class="segment-btn" data-category="Technical & AI" type="button">Technical &amp; AI</button>
+            <button class="segment-btn" data-category="Innovation & R&D" type="button">Innovation &amp; R&amp;D</button>
+            <button class="segment-btn" data-category="Cultural" type="button">Cultural</button>
+            <button class="segment-btn" data-category="Sports" type="button">Sports</button>
+          </div>
+          <span id="clubCountLabel" class="small text-muted-glass"></span>
+        </div>
+
+        <!-- Clubs Grid -->
+        <div class="row g-4" id="clubsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section id="events" class="py-5">
+      <div class="container">
+        <div class="mb-4 reveal-z">
+          <span class="eyebrow-tag">CALENDAR</span>
+          <h2 class="fw-bold section-title mb-1">Upcoming Events</h2>
+          <p class="text-muted-glass mb-0">Live seat availability, hackathon countdown, and instant RSVP persistence.</p>
+        </div>
+        <div class="row g-4" id="eventsContainer"></div>
+      </div>
+    </section>
+
+    <!-- SDG 9.5 Spotlight Section -->
+    <section id="sdg" class="py-5">
+      <div class="container reveal-z">
+        <div class="liquid-tile rim-trace p-4 p-lg-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="sdg-chip mb-3 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-globe-americas"></i> UN SDG 9 &bull; Target 9.5 (Level 2: Design Alignment)
+              </span>
+              <h2 class="fw-bold mb-3">Advancing Student Research &amp; Technological Innovation</h2>
+              <p class="text-muted-glass mb-0">
+                United Nations SDG Target 9.5 focuses on enhancing scientific research and upgrading technological capabilities. CampusPulse unites students across CSE, AI&amp;DS, CSE AI&amp;ML, and IT with R&amp;D clubs, hackathons, and open-source teams to accelerate student-led innovation.
+              </p>
+            </div>
+            <div class="col-lg-4">
+              <div class="liquid-subtile p-4">
+                <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
+                  <i class="bi bi-stars accent-icon"></i> Portal Impact
+                </div>
+                <ul class="list-unstyled small text-muted-glass mb-0 d-flex flex-column gap-2">
+                  <li><i class="bi bi-check2 me-2 accent-icon"></i>Unified R&amp;D and club discovery</li>
+                  <li><i class="bi bi-check2 me-2 accent-icon"></i>Student-driven club proposals</li>
+                  <li><i class="bi bi-check2 me-2 accent-icon"></i>100% paperless digital membership pass</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-4 border-top border-liquid">
+      <div class="container text-center">
+        <p class="mb-1 fw-bold">Online Campus Club &amp; Activity Portal (CampusPulse)</p>
+        <p class="mb-1 small text-muted-glass">
+          Designed &amp; Developed by <strong>Shahin Shifa</strong> &bull; Course: 2611CSSJ102 (Web Essentials)
+        </p>
+        <p class="mb-0 small text-muted-glass opacity-75">
+          SRM TRP Engineering College, Tiruchirappalli &bull; AY 2026–2027
+        </p>
+      </div>
+    </footer>
+
+  </div><!-- /#appShell -->
+
+  <!-- Club Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <div>
+            <span id="detailCategory" class="cat-chip mb-2 d-inline-block"></span>
+            <h5 id="detailTitle" class="modal-title fw-bold mb-0"></h5>
+          </div>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="detailDesc" class="text-muted-glass mb-3"></p>
+          <div class="liquid-subtile p-3 mb-2 small d-flex flex-column gap-2">
+            <div><i class="bi bi-person-badge me-2 accent-icon"></i><strong>Club Lead:</strong> <span id="detailLead"></span></div>
+            <div><i class="bi bi-clock me-2 accent-icon"></i><strong>Meetings:</strong> <span id="detailSchedule"></span></div>
+            <div><i class="bi bi-lightbulb me-2 accent-icon"></i><strong>Focus Areas:</strong> <span id="detailTags"></span></div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid">
+          <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="detailJoinBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Join Club</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join Club Modal -->
+  <div class="modal fade" id="joinModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">
+            Join <span id="modalClubName" class="hero-accent"></span>
+          </h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="joinClubForm">
+          <div class="modal-body">
+            <input type="hidden" id="modalClubId" />
+            <div class="mb-3">
+              <label for="studentName" class="form-label small text-muted-glass">Full Name</label>
+              <input type="text" id="studentName" class="form-control liquid-input" value="Shahin Shifa" required placeholder="e.g., Shahin Shifa" />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="studentRegNo" class="form-label small text-muted-glass">Register Number</label>
+                <input type="text" id="studentRegNo" class="form-control liquid-input" required placeholder="e.g., 814726104001" />
+              </div>
+              <div class="col-md-6">
+                <label for="studentDept" class="form-label small text-muted-glass">Department</label>
+                <select id="studentDept" class="form-select liquid-input" required>
+                  <option value="CSE">CSE</option>
+                  <option value="AI&DS">AI&amp;DS</option>
+                  <option value="CSE AI&ML">CSE AI&amp;ML</option>
+                  <option value="IT">IT</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="studentEmail" class="form-label small text-muted-glass">College Email</label>
+              <input type="email" id="studentEmail" class="form-control liquid-input" required placeholder="shahin@trp.srmtrichy.edu.in" />
+            </div>
+          </div>
+          <div class="modal-footer border-liquid">
+            <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Confirm Membership</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Propose New Club Modal -->
+  <div class="modal fade" id="proposeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">Propose a New Campus Club</h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="proposeClubForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="newClubName" class="form-label small text-muted-glass">Club Name</label>
+              <input type="text" id="newClubName" class="form-control liquid-input" required placeholder="e.g., Robotics &amp; Autonomous Systems Lab" />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="newClubCategory" class="form-label small text-muted-glass">Category</label>
+                <select id="newClubCategory" class="form-select liquid-input" required>
+                  <option value="Technical & AI">Technical &amp; AI</option>
+                  <option value="Innovation & R&D">Innovation &amp; R&amp;D</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Sports">Sports</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="newClubLead" class="form-label small text-muted-glass">Proposed Lead</label>
+                <input type="text" id="newClubLead" class="form-control liquid-input" value="Shahin Shifa" required placeholder="e.g., Shahin Shifa (CSE)" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="newClubDesc" class="form-label small text-muted-glass">Short Description</label>
+              <textarea id="newClubDesc" class="form-control liquid-input" rows="2" required placeholder="What will students build or learn?"></textarea>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="newClubSdg" checked />
+              <label class="form-check-label small text-muted-glass" for="newClubSdg">
+                Aligned with UN SDG 9.5 (Research &amp; Innovation)
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer border-liquid">
+            <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Launch Club</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Activity Liquid Offcanvas -->
+  <div class="offcanvas offcanvas-end liquid-offcanvas" tabindex="-1" id="myActivityDrawer">
+    <div class="offcanvas-header border-bottom border-liquid">
+      <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2">
+        <i class="bi bi-person-badge accent-icon"></i> My Campus Activity
+      </h5>
+      <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="liquid-subtile p-3 mb-4 d-flex align-items-center gap-3">
+        <div class="bento-icon icon-burgundy flex-shrink-0" style="width: 46px; height: 46px; font-size: 0.95rem;">
+          <span class="fw-bold">SS</span>
+        </div>
+        <div>
+          <div class="fw-semibold">Shahin Shifa</div>
+          <div class="small text-muted-glass">Computing Branches &bull; Sem 01</div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h6 class="eyebrow-tag mb-3">JOINED CLUBS</h6>
+        <div id="myClubsList"></div>
+      </div>
+      <div>
+        <h6 class="eyebrow-tag mb-3">EVENT RSVPS</h6>
+        <div id="myEventsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable 3D Holographic Apple Wallet Digital Membership Pass Modal -->
+  <div class="modal fade" id="passModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-wallet2 me-2 accent-icon"></i>Digital Membership Pass
+          </h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="printablePass" class="wallet-pass tilt-card p-4">
+            <div class="pass-holo-sheen" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4 position-relative">
+              <div>
+                <div class="small text-uppercase opacity-75 fw-semibold" style="letter-spacing: 0.12em;">
+                  SRM TRP Engineering College
+                </div>
+                <h5 id="passClubName" class="fw-bold mb-0 mt-1 text-white"></h5>
+              </div>
+              <span class="pass-status-pill">ACTIVE</span>
+            </div>
+
+            <div class="row g-3 mb-4 small text-white position-relative">
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">MEMBER NAME</div>
+                <div id="passStudentName" class="fw-semibold fs-6"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">DEPARTMENT</div>
+                <div id="passDept" class="fw-semibold fs-6"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">REGISTER NO.</div>
+                <div id="passRegNo" class="fw-semibold"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">ACADEMIC YEAR</div>
+                <div class="fw-semibold">2026 &ndash; 2027</div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-white border-opacity-25 position-relative">
+              <div>
+                <div class="text-white opacity-75" style="font-size: 0.66rem;">PASS ID</div>
+                <div id="passIdCode" class="text-white fw-mono small fw-semibold"></div>
+              </div>
+              <i class="bi bi-qr-code text-white fs-1"></i>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid">
+          <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="printPassBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">
+            <i class="bi bi-printer me-1"></i> Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
